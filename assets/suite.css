@@ -1,0 +1,351 @@
+/* ============================================================
+   DATA QUALITY SUITE - suite chrome (sidebar, tool header, tabs)
+   The sidebar is NEVER hidden: it is the primary navigation of the
+   suite and stays visible on every page, in every tool.
+   ============================================================ */
+
+:root {
+  --suite-primary: #4f46e5;
+  --suite-primary-hover: #4338ca;
+  --suite-primary-soft: #eef2ff;
+  --suite-primary-border: #c7d2fe;
+  --suite-blue: #2563eb;
+  --suite-canvas: #f5f7fb;
+  --suite-surface: #ffffff;
+  --suite-surface-muted: #f8fafc;
+  --suite-border: #e3e8ef;
+  --suite-border-strong: #cbd5e1;
+  --suite-text: #0f172a;
+  --suite-text-2: #334155;
+  --suite-text-muted: #64748b;
+  --suite-radius-sm: 10px;
+  --suite-radius-md: 12px;
+  --suite-radius-lg: 16px;
+  --suite-radius-xl: 20px;
+  --suite-sidebar-width: 288px;
+  --suite-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .04);
+  --suite-shadow-md: 0 2px 6px rgba(15, 23, 42, .06), 0 14px 34px rgba(15, 23, 42, .07);
+}
+
+/* ---------- app shell ---------- */
+[data-testid="stAppViewContainer"] { background: var(--suite-canvas); }
+#MainMenu, footer { visibility: hidden; }
+[data-testid="stToolbar"] { display: none !important; }
+
+[data-testid="stMain"] .block-container {
+  padding-top: 1.6rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 1280px !important;
+}
+
+/* ---------- sidebar: always on, fixed width ---------- */
+[data-testid="stSidebar"] {
+  background: var(--suite-surface);
+  border-right: 1px solid var(--suite-border);
+  min-width: var(--suite-sidebar-width);
+  max-width: var(--suite-sidebar-width);
+  width: var(--suite-sidebar-width);
+  flex: 0 0 var(--suite-sidebar-width);
+}
+
+[data-testid="stSidebar"] > [data-testid="stSidebarContent"] {
+  padding: 16px 12px 12px;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarResizer"],
+[data-testid="stSidebar"] [data-testid="stSidebarResizeHandle"] { display: none; }
+
+[data-testid="stSidebar"]::-webkit-scrollbar { width: 8px; }
+[data-testid="stSidebar"]::-webkit-scrollbar-thumb {
+  background: #dbe2ea;
+  border-radius: 8px;
+  border: 2px solid var(--suite-surface);
+}
+
+/* brand block */
+.suite-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 8px 16px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--suite-border);
+}
+
+.suite-side-logo {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, .28);
+}
+
+.suite-side-logo svg { width: 20px; height: 20px; }
+
+.suite-side-copy { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.suite-side-copy strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--suite-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.suite-side-copy small {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--suite-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* phase labels */
+.suite-side-phase {
+  margin: 13px 6px 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--suite-text-muted);
+}
+
+/* nav buttons (icons are injected per key by ui/theme.py) */
+[data-testid="stSidebar"] .stButton { margin-bottom: 2px; }
+[data-testid="stSidebar"] .stButton > button {
+  width: 100%;
+  min-height: 38px;
+  justify-content: flex-start;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--suite-text-2);
+  font-weight: 650;
+  font-size: 13.5px;
+  letter-spacing: -.005em;
+  box-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background .12s ease, color .12s ease !important;
+}
+/* Streamlit wraps the label in its own centered flex row: force it left so
+   the label lines up with the injected icon instead of floating mid-button */
+[data-testid="stSidebar"] .stButton > button > div,
+[data-testid="stSidebar"] .stButton > button > div > span {
+  justify-content: flex-start !important;
+}
+[data-testid="stSidebar"] .stButton [data-testid="stMarkdownContainer"] {
+  text-align: left;
+  width: auto;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+  background: #f1f5f9;
+  border-color: transparent;
+  color: var(--suite-text);
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+  background: var(--suite-primary);
+  color: #ffffff;
+}
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+  background: var(--suite-primary-hover);
+}
+
+/* language switch */
+[data-testid="stSidebar"] [data-testid="stButtonGroup"] {
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 3px;
+  border: 1px solid var(--suite-border);
+}
+[data-testid="stSidebar"] [data-testid="stButtonGroup"] button {
+  min-height: 30px;
+  padding: .15rem .85rem;
+  font-size: 12px;
+  font-weight: 750;
+  border-radius: 8px;
+  color: var(--suite-text-muted);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+[data-testid="stSidebar"] [data-testid="stButtonGroup"] button[aria-checked="true"] {
+  background: var(--suite-surface);
+  color: var(--suite-primary);
+  box-shadow: var(--suite-shadow-sm);
+}
+[data-testid="stSidebar"] hr {
+  margin: 12px 4px;
+  border-color: var(--suite-border);
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+  padding: 2px 6px;
+  font-size: 10.5px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* workspace mini panel */
+.ws-side-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 6px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.ws-side-title small {
+  min-width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--suite-primary-soft);
+  color: var(--suite-primary);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.ws-side-empty {
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--suite-text-muted);
+  border: 1px dashed var(--suite-border-strong);
+  border-radius: var(--suite-radius-md);
+  background: var(--suite-surface-muted);
+}
+
+.ws-side-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  margin: 3px 0;
+  border: 1px solid var(--suite-border);
+  border-radius: var(--suite-radius-md);
+  background: var(--suite-surface-muted);
+  font-size: 12px;
+  color: var(--suite-text-2);
+}
+.ws-side-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.ws-side-item small {
+  flex: 0 0 auto;
+  color: var(--suite-text-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- tool header (shared by the eight tools) ---------- */
+.tool-head {
+  padding: 2px 0 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--suite-border);
+}
+
+.tool-head-eyebrow {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--suite-primary);
+}
+
+.tool-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.tool-head-icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--suite-primary-soft);
+  color: var(--suite-primary);
+  border: 1px solid var(--suite-primary-border);
+}
+
+.tool-head-icon svg { width: 24px; height: 24px; }
+
+.tool-head-body { min-width: 0; }
+
+.tool-head-title {
+  font-size: 1.42rem;
+  line-height: 1.25;
+  font-weight: 820;
+  letter-spacing: -.03em;
+  color: var(--suite-text);
+}
+
+.tool-head-desc {
+  margin-top: 3px;
+  max-width: 860px;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--suite-text-muted);
+}
+
+/* ---------- tool view tabs (secondary navigation) ---------- */
+[class*="st-key-toolnav"] [data-testid="stButtonGroup"] {
+  background: #eef1f6;
+  border-radius: var(--suite-radius-md);
+  padding: 3px;
+  max-width: fit-content;
+}
+[class*="st-key-toolnav"] button[data-variant="segmented_control"] {
+  min-height: 34px;
+  padding: .3rem .95rem;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--suite-text-2);
+  white-space: nowrap;
+}
+[class*="st-key-toolnav"] button[data-variant="segmented_control"][aria-checked="true"] {
+  background: var(--suite-surface);
+  color: var(--suite-primary);
+  box-shadow: var(--suite-shadow-sm), 0 0 0 1px var(--suite-primary-border);
+  font-weight: 800;
+}
+[class*="st-key-toolnav"] button[data-variant="segmented_control"]:not([aria-checked="true"]):hover {
+  color: var(--suite-text);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1024px) {
+  [data-testid="stSidebar"] {
+    min-width: 0;
+    width: auto;
+    flex: 1 1 auto;
+  }
+  [data-testid="stMain"] .block-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
