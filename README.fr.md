@@ -10,6 +10,7 @@ L'interface est entièrement bilingue (français / anglais) et la langue peut ê
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
 ![Licence : MIT](https://img.shields.io/badge/Licence-MIT-green?style=flat)
+[![Version](https://img.shields.io/github/v/release/maxin-dac/data-quality-suite?display_name=tag)](https://github.com/maxin-dac/data-quality-suite/releases/latest)
 
 ![Aperçu de Data Quality Suite](screenshots/aperçu.png)
 
