@@ -18,14 +18,14 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 *,*::before,*::after{font-family:var(--font-sans)!important}
-[data-testid="stIconMaterial"],.stIconMaterial,span[data-testid="stIconMaterial"]{font-family:"Material Symbols Rounded"!important;font-weight:normal!important;font-style:normal!important;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+[data-testid="stIconMaterial"],.stIconMaterial,span[data-testid="stIconMaterial"],.material-symbols-rounded,.material-symbols-outlined,.material-symbols-sharp,.material-icons,[class*="material-symbols-"],[class*="material-icons"]{font-family:"Material Symbols Rounded"!important;font-weight:normal!important;font-style:normal!important;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 html,body,.stApp,[data-testid="stAppViewContainer"],[data-testid="stSidebar"],[data-testid="stHeader"],[data-testid="stToolbar"],[data-testid="stBottomBlockContainer"]{font-family:var(--font-sans)!important}
 body{background:var(--canvas);color:var(--text)}
 .stApp{background:var(--canvas);color:var(--text)}
 #MainMenu,footer{visibility:hidden}
 code,pre,kbd,samp,[data-testid="stCode"],[data-testid="stJson"],[data-testid="stCodeBlock"]{font-family:var(--font-mono)!important}
 :focus-visible{outline:2px solid var(--primary)!important;outline-offset:2px!important;box-shadow:none!important}
-[data-testid="stToolbar"]{display:none!important}
+[data-testid="stToolbar"] [data-testid="stToolbarActions"],[data-testid="stToolbar"] [data-testid="stMainMenu"],[data-testid="stToolbar"] [data-testid="stStatusWidget"],[data-testid="stToolbar"] [data-testid="stAppDeployButton"]{display:none!important}
 .block-container{padding-bottom:3.5rem;max-width:1360px}
 
 /* ===== Neutral svg glyph ===== */
