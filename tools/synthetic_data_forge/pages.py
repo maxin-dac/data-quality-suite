@@ -139,7 +139,7 @@ def page_contract() -> None:
             t("ctr_paste", lang), value=s.contract_text or "", height=300,
             key="contract_paste", label_visibility="collapsed",
         )
-        if st.button(t("ctr_load", lang), type="primary", use_container_width=True):
+        if st.button(t("ctr_load", lang), type="primary", width="stretch"):
             try:
                 contract = load_contract_text(text)
                 errors = validate_contract_structure(contract)
@@ -171,7 +171,7 @@ def page_contract() -> None:
     with c2:
         up = st.file_uploader(t("ctr_infer", lang), type=["csv"], key="sample_csv")
         if up is not None and st.button(
-            t("ctr_inferbtn", lang), type="primary", use_container_width=True
+            t("ctr_inferbtn", lang), type="primary", width="stretch"
         ):
             try:
                 df, _, _, _ = read_csv_bytes(up.getvalue(), max_rows=50_000)
@@ -203,7 +203,7 @@ def page_contract() -> None:
             t("ctr_editor", lang), value=s.contract_text or "", height=420,
             key="contract_editor", label_visibility="collapsed",
         )
-        if st.button(t("ctr_save", lang), type="primary", use_container_width=True):
+        if st.button(t("ctr_save", lang), type="primary", width="stretch"):
             try:
                 contract = load_contract_text(edited)
                 s.contract = contract
@@ -253,7 +253,7 @@ def page_generate() -> None:
     if not require_contract():
         return
 
-    if st.button(t("gen_run", lang), type="primary", use_container_width=True):
+    if st.button(t("gen_run", lang), type="primary", width="stretch"):
         try:
             df, warnings = generate_dataframe(
                 s.contract, n_rows=int(s.gen_rows), seed=int(s.gen_seed)
@@ -277,7 +277,7 @@ def page_generate() -> None:
         ok_box(t("gen_nowarn", lang))
 
     section(t("gen_preview", lang))
-    st.dataframe(s.generated.head(50), use_container_width=True, hide_index=True)
+    st.dataframe(s.generated.head(50), width="stretch", hide_index=True)
 
 
 def page_validate() -> None:
@@ -289,7 +289,7 @@ def page_validate() -> None:
     if not (require_contract() and require_generated()):
         return
 
-    if st.button(t("val_run", lang), type="primary", use_container_width=True):
+    if st.button(t("val_run", lang), type="primary", width="stretch"):
         s.validation = validate_against_contract(s.generated, s.contract)
         st.rerun()
 
@@ -314,17 +314,17 @@ def page_export() -> None:
     with c1:
         st.download_button(
             t("exp_csv", lang), data=csv_bytes,
-            file_name="synthetic_dataset.csv", mime="text/csv", use_container_width=True,
+            file_name="synthetic_dataset.csv", mime="text/csv", width="stretch",
         )
     with c2:
         st.download_button(
             t("exp_json", lang), data=dataset_json,
-            file_name="synthetic_dataset.json", mime="application/json", use_container_width=True,
+            file_name="synthetic_dataset.json", mime="application/json", width="stretch",
         )
     with c3:
         st.download_button(
             t("exp_contract", lang), data=contract_yaml,
-            file_name="contract.yaml", mime="text/yaml", use_container_width=True,
+            file_name="contract.yaml", mime="text/yaml", width="stretch",
         )
 
     render_export(

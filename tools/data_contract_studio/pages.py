@@ -287,7 +287,7 @@ def page_import() -> None:
                 t("imp_run", lang),
                 key="run_profile",
                 type="primary",
-                use_container_width=True,
+                width="stretch",
             ):
                 run_profile()
                 st.rerun()
@@ -296,7 +296,7 @@ def page_import() -> None:
             if st.button(
                 t("imp_reset", lang),
                 key="reset_session",
-                use_container_width=True,
+                width="stretch",
             ):
                 st.session_state.df = None
                 st.session_state.filename = None
@@ -359,7 +359,7 @@ def page_contract() -> None:
     b1, b2 = st.columns(2)
 
     with b1:
-        if st.button(t("ctr_save", lang), type="primary", use_container_width=True):
+        if st.button(t("ctr_save", lang), type="primary", width="stretch"):
             try:
                 contract = load_yaml(edited)
                 errors = validate_contract_structure(contract)
@@ -377,7 +377,7 @@ def page_contract() -> None:
                 warn_box(f"{t('ctr_invalid', lang)}: {exc}")
 
     with b2:
-        if st.button(t("ctr_reset", lang), use_container_width=True):
+        if st.button(t("ctr_reset", lang), width="stretch"):
             contract = generate_contract(s.profile, s.filename)
             s.contract = contract
             s.contract_text = dump_yaml(contract)
@@ -434,7 +434,7 @@ def page_export() -> None:
             data=contract_yaml.encode("utf-8"),
             file_name="data_contract.yaml",
             mime="text/yaml",
-            use_container_width=True,
+            width="stretch",
         )
 
     with c2:
@@ -443,7 +443,7 @@ def page_export() -> None:
             data=contract_json.encode("utf-8"),
             file_name="data_contract.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     with c3:
@@ -452,7 +452,7 @@ def page_export() -> None:
             data=report_json.encode("utf-8"),
             file_name="validation_report.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
             disabled=s.validation_report is None,
         )
 
@@ -462,7 +462,7 @@ def page_export() -> None:
             data=report_md.encode("utf-8"),
             file_name="validation_report.md",
             mime="text/markdown",
-            use_container_width=True,
+            width="stretch",
             disabled=s.validation_report is None,
         )
 
@@ -472,7 +472,7 @@ def page_export() -> None:
             data=report_html.encode("utf-8"),
             file_name="validation_report.html",
             mime="text/html",
-            use_container_width=True,
+            width="stretch",
             disabled=s.validation_report is None,
         )
 

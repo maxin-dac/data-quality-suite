@@ -182,20 +182,24 @@ def render_hub_panel() -> None:
         }
         for name, item in items.items()
     ]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     c1, c2 = st.columns(2)
     with c1:
+        names = list(items.keys())
+        # drop a stale selection (item removed or workspace cleared meanwhile)
+        if st.session_state.get("ws_hub_pick") not in names:
+            st.session_state["ws_hub_pick"] = names[0]
         pick = st.selectbox(
             t("ws_pick_remove", lang),
-            list(items.keys()),
+            names,
             key="ws_hub_pick",
             label_visibility="collapsed",
         )
-        if st.button(t("ws_remove", lang), key="ws_hub_remove", use_container_width=True):
+        if st.button(t("ws_remove", lang), key="ws_hub_remove", width="stretch"):
             ws_remove(pick)
             st.rerun()
     with c2:
-        if st.button(t("ws_clear", lang), key="ws_hub_clear", use_container_width=True):
+        if st.button(t("ws_clear", lang), key="ws_hub_clear", width="stretch"):
             ws_clear()
             st.rerun()
 
@@ -226,7 +230,7 @@ def render_import_source(
             t("ws_use", lang),
             key=f"ws_use_{key_suffix}",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         ):
             on_pick(item)
             st.rerun()
@@ -256,7 +260,7 @@ def render_export(
             t("ws_save", lang),
             key=f"ws_save_{key_suffix}",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         ):
             if df is not None:
                 saved = ws_put_df(name or default_name, df, origin)

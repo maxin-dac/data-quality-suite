@@ -91,7 +91,7 @@ def _get(obj: Any, name: str, default: Any = None) -> Any:
 def render_profile_table(profile: Any) -> None:
     from core.profiler import profile_to_dataframe
 
-    st.dataframe(profile_to_dataframe(profile), use_container_width=True, hide_index=True)
+    st.dataframe(profile_to_dataframe(profile), width="stretch", hide_index=True)
 
 
 def render_contract_editor(text: str, key: str, lang: str) -> str:
@@ -131,4 +131,4 @@ def render_validation_report(report: dict[str, Any] | None, lang: str) -> None:
     )
 
     if rows:
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)

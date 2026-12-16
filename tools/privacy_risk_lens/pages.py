@@ -178,12 +178,12 @@ def page_import() -> None:
         card(t('import.session_info', L).format(count=len(st.session_state.df)))
         b1, b2 = st.columns(2)
         with b1:
-            if st.button(t("import.run", L), type="primary", use_container_width=True, key="run_ws"):
+            if st.button(t("import.run", L), type="primary", width="stretch", key="run_ws"):
                 with st.spinner(t("import.analyzing", L)):
                     _run_detection(st.session_state.df)
                 ok_box(t("import.done", L))
         with b2:
-            if st.button(t("import.clear", L), key="clear_dataset", use_container_width=True):
+            if st.button(t("import.clear", L), key="clear_dataset", width="stretch"):
                 for key in ("df", "total", "sampled", "dets", "risk_res", "gen", "_upload_id",
                             "_upload_error", "_upload_enc", "_upload_sep", "_upload_cols", "_upload_schema"):
                     st.session_state.pop(key, None)

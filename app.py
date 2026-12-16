@@ -94,7 +94,7 @@ def _nav_button(tool_id: str, label: str, active: bool) -> None:
         key=f"snav-{tool_id}",
         on_click=_switch,
         args=(tool_id,),
-        use_container_width=True,
+        width="stretch",
         type="primary" if active else "secondary",
     )
 
@@ -163,7 +163,7 @@ def _tool_card(tool: dict, lang: str) -> None:
         key=f"snav-open-{tool['id']}",
         on_click=_switch,
         args=(tool["id"],),
-        use_container_width=True,
+        width="stretch",
     )
 
 

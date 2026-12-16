@@ -265,11 +265,11 @@ def page_import() -> None:
             st.slider(t("imp_dupthr", lang), 50, 100, 85, 1, key="opt_dupthr")
         bcols = st.columns(2)
         with bcols[0]:
-            if st.button(t("imp_run", lang), key="run", type="primary", use_container_width=True):
+            if st.button(t("imp_run", lang), key="run", type="primary", width="stretch"):
                 run_analysis()
                 st.rerun()
         with bcols[1]:
-            if st.button(t("imp_reset", lang), key="reset", use_container_width=True):
+            if st.button(t("imp_reset", lang), key="reset", width="stretch"):
                 s.df = None
                 s.filename = None
                 s.profiles = None
@@ -316,7 +316,7 @@ def page_overview() -> None:
         st.markdown(f'<div class="note">{t("imp_notyet", lang)}</div>', unsafe_allow_html=True)
         return
     section(t("ov_dtypes", lang))
-    st.dataframe(profiles_df(s.profiles), use_container_width=True, hide_index=True)
+    st.dataframe(profiles_df(s.profiles), width="stretch", hide_index=True)
     section(t("ov_warnings", lang))
     if s.warnings:
         card(warn_list_html(s.warnings, lang))
@@ -330,7 +330,7 @@ def page_schema() -> None:
     page_header(t("sch_title", lang), t("sch_sub", lang))
     if not (require_df() and require_analysis()):
         return
-    st.dataframe(profiles_df(s.profiles), use_container_width=True, hide_index=True)
+    st.dataframe(profiles_df(s.profiles), width="stretch", hide_index=True)
     section(t("sch_override", lang))
     for col in list(s.profiles.keys())[:60]:
         c1, c2 = st.columns([2, 1])
@@ -383,7 +383,7 @@ def page_dupes() -> None:
         st.slider(t("dp_thr", lang), 50, 100, int(s.get("opt_dupthr", 85)), 1, key="opt_dupthr")
     with c3:
         st.write("")
-        if st.button(t("dp_redetect", lang), key="redup", use_container_width=True):
+        if st.button(t("dp_redetect", lang), key="redup", width="stretch"):
             redetect_dupes()
             st.rerun()
     items = by_kind(s.changes, {"dedup"})
@@ -411,7 +411,7 @@ def page_report() -> None:
     if s.blocked:
         warn_box(t("rp_blocked", lang))
     section(t("rp_preview", lang))
-    st.dataframe(clean.head(50), use_container_width=True, hide_index=True)
+    st.dataframe(clean.head(50), width="stretch", hide_index=True)
     section(t("ov_warnings", lang))
     if s.warnings:
         card(warn_list_html(s.warnings, lang))
@@ -420,13 +420,13 @@ def page_report() -> None:
     dcols = st.columns(4)
     csv_bytes = clean.to_csv(index=False).encode("utf-8")
     with dcols[0]:
-        st.download_button(t("rp_dl_csv", lang), data=csv_bytes, file_name="clean.csv", mime="text/csv", use_container_width=True, disabled=bool(s.blocked))
+        st.download_button(t("rp_dl_csv", lang), data=csv_bytes, file_name="clean.csv", mime="text/csv", width="stretch", disabled=bool(s.blocked))
     with dcols[1]:
-        st.download_button(t("rp_dl_md", lang), data=export_report(report, "markdown").encode("utf-8"), file_name="report.md", mime="text/markdown", use_container_width=True)
+        st.download_button(t("rp_dl_md", lang), data=export_report(report, "markdown").encode("utf-8"), file_name="report.md", mime="text/markdown", width="stretch")
     with dcols[2]:
-        st.download_button(t("rp_dl_json", lang), data=export_report(report, "json").encode("utf-8"), file_name="report.json", mime="application/json", use_container_width=True)
+        st.download_button(t("rp_dl_json", lang), data=export_report(report, "json").encode("utf-8"), file_name="report.json", mime="application/json", width="stretch")
     with dcols[3]:
-        st.download_button(t("rp_dl_html", lang), data=export_report(report, "html").encode("utf-8"), file_name="report.html", mime="text/html", use_container_width=True)
+        st.download_button(t("rp_dl_html", lang), data=export_report(report, "html").encode("utf-8"), file_name="report.html", mime="text/html", width="stretch")
 
     render_export(
         "csv-cleaner",

@@ -201,7 +201,7 @@ def page_import() -> None:
         warn_box(note)
 
     if s.df_a is not None and s.df_b is not None:
-        if st.button(t("imp_reset", lang), use_container_width=True):
+        if st.button(t("imp_reset", lang), width="stretch"):
             for key in ("df_a", "df_b", "name_a", "name_b", "key_a", "key_b",
                         "join_result", "_trunc", "_meta"):
                 s[key] = [] if key in ("_trunc", "_meta") else None
@@ -286,7 +286,7 @@ def page_join() -> None:
             key="join_how_pick",
         )
 
-    if st.button(t("join_run", lang), type="primary", use_container_width=True):
+    if st.button(t("join_run", lang), type="primary", width="stretch"):
         s.join_result = simulate_join(s.df_a, s.key_a, s.df_b, s.key_b, how=how)
         st.rerun()
 
@@ -297,7 +297,7 @@ def page_join() -> None:
 
     section(t("jr_preview", lang))
     if s.join_result.preview is not None:
-        st.dataframe(s.join_result.preview, use_container_width=True, hide_index=True)
+        st.dataframe(s.join_result.preview, width="stretch", hide_index=True)
 
 
 def page_export() -> None:
@@ -334,24 +334,24 @@ def page_export() -> None:
     with c1:
         st.download_button(
             t("exp_json", lang), data=report_json.encode("utf-8"),
-            file_name="merge_report.json", mime="application/json", use_container_width=True,
+            file_name="merge_report.json", mime="application/json", width="stretch",
         )
     with c2:
         st.download_button(
             t("exp_md", lang), data=report_md.encode("utf-8"),
-            file_name="merge_report.md", mime="text/markdown", use_container_width=True,
+            file_name="merge_report.md", mime="text/markdown", width="stretch",
         )
     with c3:
         st.download_button(
             t("exp_html", lang), data=report_html.encode("utf-8"),
-            file_name="merge_report.html", mime="text/html", use_container_width=True,
+            file_name="merge_report.html", mime="text/html", width="stretch",
         )
 
     if s.join_result is not None and s.join_result.preview is not None:
         st.download_button(
             t("exp_joincsv", lang),
             data=s.join_result.preview.to_csv(index=False).encode("utf-8"),
-            file_name="join_preview.csv", mime="text/csv", use_container_width=True,
+            file_name="join_preview.csv", mime="text/csv", width="stretch",
         )
 
     if s.join_result is not None:

@@ -94,7 +94,7 @@ def render_detection_table(detections, lang: str) -> None:
                 "suggested": t(f"tech_{d.suggested}", lang) if d.suggested else "-",
             }
         )
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 def render_k_report(k: dict | None, title: str) -> None:
@@ -113,9 +113,9 @@ def render_k_report(k: dict | None, title: str) -> None:
             "unique rows": [f"{k.get('frac_unique', 0):.1%}"],
         }
     )
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(df, width="stretch", hide_index=True)
     if rows:
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 def render_logs(logs, lang: str) -> None:
@@ -128,4 +128,4 @@ def render_logs(logs, lang: str) -> None:
         }
         for log in logs
     ]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)

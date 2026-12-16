@@ -137,7 +137,7 @@ def render_join_result(result, lang: str) -> None:
             for col, leak in sorted(result.null_leaks.items(),
                                      key=lambda kv: -kv[1])
         ]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     if result.collided_columns:
         section(t("jr_collisions", lang))
         chips = "".join(f'<span class="dds-chip">{esc(c)}</span>'
@@ -158,4 +158,4 @@ def render_suggestions(suggestions, lang: str) -> None:
         for s in suggestions
     ]
     if rows:
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)

@@ -107,7 +107,7 @@ def profile_to_dataframe(profile) -> pd.DataFrame:
 
 
 def render_profile_table(profile) -> None:
-    st.dataframe(profile_to_dataframe(profile), use_container_width=True, hide_index=True)
+    st.dataframe(profile_to_dataframe(profile), width="stretch", hide_index=True)
 
 
 def render_column_detail(col, lang: str) -> None:
@@ -133,7 +133,7 @@ def render_column_detail(col, lang: str) -> None:
         section(t("col_topvalues", lang))
         rows = [{"value": v, "count": n, "share": f"{n / max(col.count, 1):.1%}"}
                 for v, n in col.top_values]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
     if col.issues:
         section(t("col_issues", lang))

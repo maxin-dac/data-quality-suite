@@ -221,14 +221,14 @@ def page_import() -> None:
 
         b1, b2 = st.columns(2)
         with b1:
-            if st.button(t("imp_run", lang), type="primary", use_container_width=True):
+            if st.button(t("imp_run", lang), type="primary", width="stretch"):
                 profile = profile_dataframe(s.df, filename=s.filename or "dataset.csv")
                 s.profile = profile
                 s.correlations = find_correlations(s.df, profile.columns)
                 s.recommendations = build_recommendations(profile)
                 st.rerun()
         with b2:
-            if st.button(t("imp_reset", lang), use_container_width=True):
+            if st.button(t("imp_reset", lang), width="stretch"):
                 for key in ("df", "filename", "profile", "correlations", "recommendations", "col_pick"):
                     s[key] = None
                 s["_trunc_note"] = None
@@ -274,7 +274,7 @@ def page_overview() -> None:
          "nulls": f"{c.null_rate:.1%}", "issues": ", ".join(c.issues) or "-"}
         for c in worst
     ]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
     section(t("ov_issues", lang))
     issue_counts: dict[str, int] = {}
@@ -284,7 +284,7 @@ def page_overview() -> None:
     if issue_counts:
         rows = [{"issue": k, "columns": v} for k, v in
                 sorted(issue_counts.items(), key=lambda kv: -kv[1])]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     else:
         ok_box(t("ov_noissues", lang))
 
@@ -336,7 +336,7 @@ def page_correlations() -> None:
         }
         for p in pairs
     ]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 def page_recommendations() -> None:
@@ -378,22 +378,22 @@ def page_export() -> None:
     with c1:
         st.download_button(
             t("exp_json", lang), data=profile_json.encode("utf-8"),
-            file_name="profile.json", mime="application/json", use_container_width=True,
+            file_name="profile.json", mime="application/json", width="stretch",
         )
     with c2:
         st.download_button(
             t("exp_md", lang), data=report_md.encode("utf-8"),
-            file_name="profiler_report.md", mime="text/markdown", use_container_width=True,
+            file_name="profiler_report.md", mime="text/markdown", width="stretch",
         )
     with c3:
         st.download_button(
             t("exp_html", lang), data=report_html.encode("utf-8"),
-            file_name="profiler_report.html", mime="text/html", use_container_width=True,
+            file_name="profiler_report.html", mime="text/html", width="stretch",
         )
     with c4:
         st.download_button(
             t("exp_csv", lang), data=columns_csv.encode("utf-8"),
-            file_name="profile_columns.csv", mime="text/csv", use_container_width=True,
+            file_name="profile_columns.csv", mime="text/csv", width="stretch",
         )
 
     render_export(

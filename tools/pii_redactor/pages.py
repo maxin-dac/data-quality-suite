@@ -219,11 +219,11 @@ def page_import() -> None:
 
         b1, b2 = st.columns(2)
         with b1:
-            if st.button(t("imp_run", lang), type="primary", use_container_width=True):
+            if st.button(t("imp_run", lang), type="primary", width="stretch"):
                 _run_detection()
                 st.rerun()
         with b2:
-            if st.button(t("imp_reset", lang), use_container_width=True):
+            if st.button(t("imp_reset", lang), width="stretch"):
                 for key in ("df", "filename", "detections", "k_before", "plan",
                             "redacted", "logs", "k_after", "detections_after"):
                     s[key] = None
@@ -306,7 +306,7 @@ def page_plan() -> None:
         s.plan[d.column] = choice
         rows.append({"column": d.column, "category": d.category, "technique": choice})
 
-    if st.button(t("plan_apply", lang), type="primary", use_container_width=True):
+    if st.button(t("plan_apply", lang), type="primary", width="stretch"):
         plan = [
             {
                 "column": d.column,
@@ -378,7 +378,7 @@ def page_result() -> None:
         ok_box(t("res_none", lang))
 
     section(t("res_preview", lang))
-    st.dataframe(s.redacted.head(50), use_container_width=True, hide_index=True)
+    st.dataframe(s.redacted.head(50), width="stretch", hide_index=True)
 
 
 def page_export() -> None:
@@ -415,27 +415,27 @@ def page_export() -> None:
     with c1:
         st.download_button(
             t("exp_csv", lang), data=csv_bytes,
-            file_name="protected_dataset.csv", mime="text/csv", use_container_width=True,
+            file_name="protected_dataset.csv", mime="text/csv", width="stretch",
         )
     with c2:
         st.download_button(
             t("exp_plan", lang), data=plan_json.encode("utf-8"),
-            file_name="protection_plan.json", mime="application/json", use_container_width=True,
+            file_name="protection_plan.json", mime="application/json", width="stretch",
         )
     with c3:
         st.download_button(
             t("exp_json", lang), data=report_json.encode("utf-8"),
-            file_name="redaction_report.json", mime="application/json", use_container_width=True,
+            file_name="redaction_report.json", mime="application/json", width="stretch",
         )
     with c4:
         st.download_button(
             t("exp_md", lang), data=report_md.encode("utf-8"),
-            file_name="redaction_report.md", mime="text/markdown", use_container_width=True,
+            file_name="redaction_report.md", mime="text/markdown", width="stretch",
         )
     with c5:
         st.download_button(
             t("exp_html", lang), data=report_html.encode("utf-8"),
-            file_name="redaction_report.html", mime="text/html", use_container_width=True,
+            file_name="redaction_report.html", mime="text/html", width="stretch",
         )
 
     render_export(

@@ -103,7 +103,7 @@ def render_contract_table(contract, lang: str) -> None:
                 "constraints": " ".join(bits) or "-",
             }
         )
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
 def render_validation_report(report: dict | None, lang: str) -> None:
@@ -130,4 +130,4 @@ def render_validation_report(report: dict | None, lang: str) -> None:
         for r in report.get("results", [])
     ]
     if rows:
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)

@@ -7,7 +7,7 @@ English | [Français](README.fr.md)
 The interface is fully bilingual (French and English) and switches languages at any time from the sidebar.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
-![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![Streamlit 1.68+](https://img.shields.io/badge/Streamlit-1.68%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)
 [![Version](https://img.shields.io/github/v/release/maxin-dac/data-quality-suite?display_name=tag)](https://github.com/maxin-dac/data-quality-suite/releases/latest)
