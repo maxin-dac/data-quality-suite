@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/maxin-dac/data-quality-suite/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* update Streamlit version and adjust button width settings for improved layout ([698c790](https://github.com/maxin-dac/data-quality-suite/commit/698c790fb05a5285c302efc507d48631c6520a42))
+
 ## [1.2.0](https://github.com/maxin-dac/data-quality-suite/compare/v1.1.0...v1.2.0) (2026-12-02)
 
 
